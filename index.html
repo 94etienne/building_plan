@@ -1,0 +1,1299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastral Simulation — 300 m² Complete</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{background:#2C2820;font-family:'DM Sans',sans-serif;color:#1a1a1a;padding:16px}
+.page{background:#F4F0E8;max-width:1300px;margin:0 auto;border:3px solid #1a1610;box-shadow:0 16px 64px rgba(0,0,0,0.6);padding:16px}
+.hdr{text-align:center;border-bottom:2px solid #1a1610;padding-bottom:10px;margin-bottom:12px}
+.hdr h1{font-family:'Playfair Display',serif;font-size:14px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#1a1610}
+.hdr h2{font-size:10px;color:#5a5040;margin-top:2px;letter-spacing:1.2px}
+.hdr h3{font-family:'DM Mono',monospace;font-size:10.5px;font-weight:500;margin-top:4px;color:#1a1610}
+.body{display:grid;grid-template-columns:92px 1fr 142px;gap:10px;align-items:start}
+.leg{font-size:7px}
+.lt{font-family:'DM Mono',monospace;font-size:7.5px;font-weight:500;text-transform:uppercase;padding:3px 4px;background:#1a1610;color:#F4F0E8;text-align:center;margin-bottom:5px;letter-spacing:.4px}
+.li{display:flex;align-items:center;gap:4px;margin-bottom:3px;line-height:1.3}
+.lb{width:18px;height:11px;border:.8px solid rgba(0,0,0,.35);flex-shrink:0;border-radius:1px}
+.at{width:100%;border-collapse:collapse;margin-top:5px;font-size:6.5px}
+.at th{background:#1a1610;color:#F4F0E8;padding:2px 3px;font-family:'DM Mono',monospace;font-size:6px;text-align:left;border:.5px solid #444}
+.at td{padding:2px 3px;border:.5px solid #b0a888;font-size:6px;color:#3a3020}
+.at tr:nth-child(even) td{background:rgba(0,0,0,.04)}
+.at .tot td{font-weight:700;background:#e8e0d0;font-family:'DM Mono',monospace}
+.rp{font-size:7px}
+.sc{border:.8px solid #b0a888;margin-bottom:5px;overflow:hidden;border-radius:1px}
+.st{font-family:'DM Mono',monospace;font-size:6.5px;font-weight:500;text-transform:uppercase;padding:2.5px 5px;letter-spacing:.3px}
+.sc ul{padding:3px 5px 3px}
+.sc ul li{list-style:none;padding:.8px 0;border-bottom:.5px solid #e8e0d0;font-size:6.5px;color:#3a3020}
+.sc ul li:last-child{border:none}
+.sc ul li::before{content:"› ";color:#8a7a50}
+.nb{border:.8px solid #b0a888;padding:4px 6px;margin-top:4px;background:#EDE8DC;border-radius:1px}
+.nb .nt{font-family:'DM Mono',monospace;font-size:6.5px;font-weight:500;text-transform:uppercase;margin-bottom:2px;letter-spacing:.4px}
+.nb p{font-size:6.5px;color:#4a4030;line-height:1.5}
+.ftr{margin-top:10px;border-top:2px solid #1a1610;padding-top:9px;display:grid;grid-template-columns:repeat(4,1fr) 70px;gap:8px;align-items:center}
+.fb{text-align:center}
+.fl{font-family:'DM Mono',monospace;font-size:6px;font-weight:500;text-transform:uppercase;letter-spacing:.7px;color:#6a5a40;margin-bottom:2px}
+.fv{font-family:'Playfair Display',serif;font-size:13px;font-weight:600;color:#1a1610}
+.fs{font-size:6.5px;color:#6a5a40;margin-top:1px}
+.sw{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.ss{display:flex}
+.ss div{height:7px;width:16px;border:.5px solid #444}
+.ss div:nth-child(odd){background:#2a2218}
+.ss div:nth-child(even){background:#F4F0E8}
+.sn{display:flex;gap:9px;font-size:6px;font-family:'DM Mono',monospace;color:#4a3a20}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="hdr">
+  <h1>Cadastral Simulation — Complete 300 m² Parcel Development</h1>
+  <h2>Main House · Annex (North) · Cisterns · Parking · Balcony · Landscaping · Main Gate</h2>
+  <h3>Total Parcel: 300 m² (20.00 m × 15.00 m)  ·  House: 132 m²  ·  Service Block: 25 m²  ·  Scale 1:100</h3>
+</div>
+
+<div class="body">
+<!-- LEGEND -->
+<div class="leg">
+  <div class="lt">Legend</div>
+  <div class="li"><div class="lb" style="background:#B8D4ED"></div><span>Bedroom</span></div>
+  <div class="li"><div class="lb" style="background:#C8E6C9"></div><span>Salon/Living</span></div>
+  <div class="li"><div class="lb" style="background:#F5E878"></div><span>Dining Room</span></div>
+  <div class="li"><div class="lb" style="background:#F5A840"></div><span>Kitchen</span></div>
+  <div class="li"><div class="lb" style="background:#BADED8"></div><span>K. Store</span></div>
+  <div class="li"><div class="lb" style="background:#C9A0DC"></div><span>WC 1 (Owner)</span></div>
+  <div class="li"><div class="lb" style="background:#E1BEE7"></div><span>WC 2 (Shared)</span></div>
+  <div class="li"><div class="lb" style="background:#F0B0C8"></div><span>En-suite BR4</span></div>
+  <div class="li"><div class="lb" style="background:#E8E0D4"></div><span>Corridor</span></div>
+  <div class="li"><div class="lb" style="background:#C8BAEC"></div><span>Study Room</span></div>
+  <div class="li"><div class="lb" style="background:#FFBB60"></div><span>Outside Kitchen</span></div>
+  <div class="li"><div class="lb" style="background:#90D8C8"></div><span>Outside K.Store</span></div>
+  <div class="li"><div class="lb" style="background:#A8C8E8"></div><span>Housekeeper BR</span></div>
+  <div class="li"><div class="lb" style="background:#D0EAB0"></div><span>Annex Room A</span></div>
+  <div class="li"><div class="lb" style="background:#C8E4A8"></div><span>Annex Room B</span></div>
+  <div class="li"><div class="lb" style="background:#E8C0E8"></div><span>Annex Toilet</span></div>
+  <div class="li"><div class="lb" style="background:#B8D0F0"></div><span>Annex Bathroom</span></div>
+  <div class="li"><div class="lb" style="background:#F0D888"></div><span>Balcony/Terrace</span></div>
+  <div class="li"><div class="lb" style="background:#C8C0B0"></div><span>Parking</span></div>
+  <div class="li"><div class="lb" style="background:#C0BCAC"></div><span>Paved Path</span></div>
+  <div class="li"><div class="lb" style="background:#4A9AE0;opacity:.8"></div><span>Water Cistern</span></div>
+  <div class="li"><div class="lb" style="background:#8B6914"></div><span>Septic Tank</span></div>
+  <div class="li"><div class="lb" style="background:#7EC860"></div><span>Garden/Lawn</span></div>
+  <div class="li"><div class="lb" style="background:#90C8E0"></div><span>Window</span></div>
+  <div class="li"><div class="lb" style="background:#F4F0E8;border:.8px solid #888"></div><span>⌒ Door</span></div>
+  <br>
+  <div class="lt" style="margin-top:5px">Area Schedule</div>
+  <table class="at">
+    <tr><th>Zone</th><th>m²</th></tr>
+    <tr><td>Service Block</td><td>25</td></tr>
+    <tr><td>Main House</td><td>132</td></tr>
+    <tr><td>Annex (N) A+B</td><td>26</td></tr>
+    <tr><td>Annex Toilet+Bath</td><td>9</td></tr>
+    <tr><td>Balcony (S)</td><td>14</td></tr>
+    <tr><td>Parking (L+R sides)</td><td>20</td></tr>
+    <tr><td>Water Cistern</td><td>6</td></tr>
+    <tr><td>Septic Tank</td><td>6</td></tr>
+    <tr><td>Paved/Paths</td><td>18</td></tr>
+    <tr><td>Garden/Lawn</td><td>16</td></tr>
+    <tr class="tot"><td>TOTAL</td><td>300</td></tr>
+  </table>
+</div>
+
+<!-- SVG PLAN -->
+<!--
+================================================================
+FULL PARCEL REDESIGN v2
+Parcel: 20m × 15m = 300m²
+SVG viewBox: 0 0 860 820
+Scale: 38px = 1m
+
+LAYOUT (N=top, S=bottom):
+
+┌────────────────────────────────────────────────────────────┐  y=28
+│  NORTH BOUNDARY + ANNEX BLOCK                              │
+│  ANNEX: x=78–702  y=28–140  (top of parcel)                │
+│    Room A x=78–215   Room B x=220–357                       │
+│    Toilet x=362–442  Bathroom x=447–527                     │
+│    [gap] x=527–602                                          │
+│    Water Cistern  x=607–667  y=40–115  (NE corner)          │
+│    Septic Tank    x=672–732  y=40–115  (NE corner)          │
+├───┬────────────────────────────────────────────────────────┤  y=140
+│ L │  RESERVED 1m STRIP (parking left) x=28–66             │
+│ P │  HOUSE x=66–700  y=140–608                             │ 
+│ K │  (635px wide = 16.7m ≈ 185m² internal)                │
+│   │  RESERVED 1m STRIP (parking right) x=700–738          │
+│ R │                                                         │
+├───┴────────────────────────────────────────────────────────┤  y=608
+│  BALCONY y=608–660                                          │
+├────────────────────────────────────────────────────────────┤  y=660
+│  PAVED ENTRY PATH y=660–700                                 │
+├────────────────────────────────────────────────────────────┤  y=700
+│  MAIN GATE (centre)  y=700–740                              │
+│  STREET                                                     │
+└────────────────────────────────────────────────────────────┘  y=740
+
+LEFT PARKING STRIP:  x=28–66   y=140–608  w=38 (1m)
+RIGHT PARKING STRIP: x=700–738 y=140–608  w=38 (1m)
+
+CISTERNS (NE top area, next to annex):
+  Water Cistern:  x=608–676 y=38–120  w=68 h=82  (~4.5m²)
+  Septic Tank:    x=682–750 y=38–120  w=68 h=82  (~4.5m²)
+  Both with big circular top-view representation
+
+PARKING strips along sides of house:
+  Left strip:  1m wide, full house height → car parking bays marked
+  Right strip: 1m wide, full house height → car parking bays marked
+  Cars approach from SOUTH via main gate → paved entry → reach parking
+
+MAIN GATE: South boundary, centre, with gate posts and road markings
+================================================================
+-->
+<div>
+<div style="font-family:'DM Mono',monospace;font-size:9px;font-weight:500;text-align:center;margin-bottom:4px;display:flex;align-items:center;gap:6px">
+  <div style="flex:1;height:1px;background:#8a7a50"></div>
+  <span style="color:#3a3020">← 20.00 m (E–W) →</span>
+  <div style="flex:1;height:1px;background:#8a7a50"></div>
+</div>
+
+<svg width="100%" viewBox="0 0 860 830" xmlns="http://www.w3.org/2000/svg">
+<title>300m² parcel with cisterns, annex north, side parking, main gate</title>
+<defs>
+  <pattern id="G" patternUnits="userSpaceOnUse" width="8" height="8">
+    <rect width="8" height="8" fill="#7EC860"/>
+    <line x1="0" y1="4" x2="8" y2="4" stroke="#6AB850" stroke-width=".5" opacity=".5"/>
+    <line x1="4" y1="0" x2="4" y2="8" stroke="#6AB850" stroke-width=".5" opacity=".5"/>
+  </pattern>
+  <pattern id="PV" patternUnits="userSpaceOnUse" width="20" height="20">
+    <rect width="20" height="20" fill="#B4B0A4"/>
+    <rect x="1" y="1" width="8" height="8" fill="#C4C0B2" rx=".5"/>
+    <rect x="11" y="1" width="8" height="8" fill="#BCBA A8" rx=".5"/>
+    <rect x="1" y="11" width="8" height="8" fill="#BEBAa8" rx=".5"/>
+    <rect x="11" y="11" width="8" height="8" fill="#C4C0B2" rx=".5"/>
+  </pattern>
+  <pattern id="PK" patternUnits="userSpaceOnUse" width="12" height="12">
+    <rect width="12" height="12" fill="#C0B8A8"/>
+    <line x1="0" y1="6" x2="12" y2="6" stroke="#A09890" stroke-width=".6" opacity=".6"/>
+    <line x1="6" y1="0" x2="6" y2="12" stroke="#A09890" stroke-width=".6" opacity=".6"/>
+  </pattern>
+  <pattern id="WT" patternUnits="userSpaceOnUse" width="10" height="10">
+    <rect width="10" height="10" fill="#3888D8"/>
+    <circle cx="5" cy="5" r="3.5" fill="none" stroke="#60A8E8" stroke-width=".8" opacity=".6"/>
+    <circle cx="5" cy="5" r="1.5" fill="#60A8E8" opacity=".5"/>
+  </pattern>
+  <pattern id="ST" patternUnits="userSpaceOnUse" width="10" height="10">
+    <rect width="10" height="10" fill="#7A5A10"/>
+    <line x1="0" y1="5" x2="10" y2="5" stroke="#5A3A08" stroke-width=".8" opacity=".6"/>
+    <line x1="5" y1="0" x2="5" y2="10" stroke="#5A3A08" stroke-width=".8" opacity=".6"/>
+  </pattern>
+  <pattern id="H" patternUnits="userSpaceOnUse" width="7" height="7" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="7" stroke="#CC2222" stroke-width="2.2" opacity=".55"/>
+  </pattern>
+  <pattern id="RD" patternUnits="userSpaceOnUse" width="30" height="30">
+    <rect width="30" height="30" fill="#888078"/>
+    <line x1="15" y1="0" x2="15" y2="30" stroke="#A09888" stroke-width=".8" opacity=".5" stroke-dasharray="8 4"/>
+  </pattern>
+  <filter id="DS"><feDropShadow dx="2" dy="2" stdDeviation="3" flood-opacity=".28"/></filter>
+  <filter id="DS2"><feDropShadow dx="1" dy="2" stdDeviation="2" flood-opacity=".2"/></filter>
+  <filter id="glow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <marker id="DA" viewBox="0 0 8 8" refX="4" refY="4" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <line x1="4" y1="1" x2="4" y2="7" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round"/>
+  </marker>
+</defs>
+
+<!-- ════════ FULL PARCEL GRASS BACKGROUND ════════ -->
+<rect x="28" y="28" width="762" height="772" fill="url(#G)"/>
+<!-- Outer boundary wall -->
+<rect x="28" y="28" width="762" height="772" rx="5" fill="none" stroke="#2a1c0e" stroke-width="5.5"/>
+<!-- Inner boundary dash -->
+<rect x="33" y="33" width="752" height="762" rx="4" fill="none" stroke="#6a5a38" stroke-width="1.2" stroke-dasharray="7 3.5"/>
+
+<!-- ════════════════════════════════════════════════════
+     ANNEX BLOCK (NORTH TOP) 
+     x=38–594  y=38–148  (14.6m × 2.9m ≈ annex+cistern zone)
+     Annex outer shell: x=38–538
+     Cisterns: x=546–790 (NE corner)
+════════════════════════════════════════════════════ -->
+
+<!-- ANNEX OUTER SHELL -->
+<rect x="38" y="38" width="498" height="108" fill="#E8E2D8" stroke="#1a1610" stroke-width="3.5" rx="2" filter="url(#DS2)"/>
+
+<!-- Room A fill -->
+<rect x="41"  y="41"  width="138" height="102" fill="#D0EAB0"/>
+<!-- Room B fill -->
+<rect x="183" y="41"  width="138" height="102" fill="#C8E4A8"/>
+<!-- Toilet fill -->
+<rect x="325" y="41"  width="82"  height="102" fill="#E8C0E8"/>
+<!-- Bathroom fill -->
+<rect x="411" y="41"  width="123" height="102" fill="#B8D0F0"/>
+
+<!-- Annex internal walls -->
+<line x1="182" y1="38" x2="182" y2="146" stroke="#1a1610" stroke-width="3"/>
+<line x1="324" y1="38" x2="324" y2="146" stroke="#1a1610" stroke-width="3"/>
+<line x1="410" y1="38" x2="410" y2="146" stroke="#1a1610" stroke-width="3"/>
+
+<!-- Annex windows (south-facing, toward house) -->
+<rect x="60"  y="143" width="50" height="4" fill="#90C8E0" rx="1"/>
+<rect x="202" y="143" width="50" height="4" fill="#90C8E0" rx="1"/>
+<rect x="534" y="143" width="4"  height="40" fill="#90C8E0" rx="1"/>
+
+<!-- Annex Room A furniture -->
+<rect x="50"  y="52"  width="88" height="56" rx="3" fill="#A8C890" stroke="#608040" stroke-width="1.2"/>
+<rect x="50"  y="52"  width="88" height="13" rx="2" fill="#789058"/>
+<ellipse cx="94" cy="88" rx="21" ry="15" fill="#98B880"/>
+<rect x="50"  y="112" width="120" height="14" rx="2" fill="#A07848" stroke="#806030" stroke-width="1.2"/>
+<line x1="110" y1="112" x2="110" y2="126" stroke="#806030" stroke-width=".8"/>
+<text font-family="'DM Sans',sans-serif" font-size="6" fill="#604020" x="80" y="122" text-anchor="middle">WARDROBE</text>
+<rect x="142" y="44" width="30" height="48" rx="2" fill="#B09870" stroke="#806040" stroke-width="1"/>
+<line x1="142" y1="60" x2="172" y2="60" stroke="#806040" stroke-width=".6"/>
+<line x1="142" y1="74" x2="172" y2="74" stroke="#806040" stroke-width=".6"/>
+
+<!-- Annex Room B furniture -->
+<rect x="192" y="52" width="88" height="56" rx="3" fill="#A8C890" stroke="#608040" stroke-width="1.2"/>
+<rect x="192" y="52" width="88" height="13" rx="2" fill="#789058"/>
+<ellipse cx="236" cy="88" rx="21" ry="15" fill="#98B880"/>
+<rect x="192" y="112" width="120" height="14" rx="2" fill="#A07848" stroke="#806030" stroke-width="1.2"/>
+<line x1="252" y1="112" x2="252" y2="126" stroke="#806030" stroke-width=".8"/>
+<text font-family="'DM Sans',sans-serif" font-size="6" fill="#604020" x="222" y="122" text-anchor="middle">WARDROBE</text>
+
+<!-- Annex Toilet/WC fixtures -->
+<ellipse cx="366" cy="76" rx="15" ry="19" fill="#F4F4FC" stroke="#8855AA" stroke-width="1.4"/>
+<rect x="351" y="57" width="30" height="13" rx="3" fill="#F4F4FC" stroke="#8855AA" stroke-width="1.2"/>
+<rect x="334" y="114" width="68" height="20" rx="3" fill="#F4F4FC" stroke="#8855AA" stroke-width="1.2"/>
+<circle cx="368" cy="124" r="4" fill="#9977CC"/>
+<rect x="334" y="92" width="30" height="22" rx="3" fill="#D8EEF8" stroke="#8855AA" stroke-width="1"/>
+<circle cx="349" cy="103" r="5" fill="none" stroke="#8855AA" stroke-width="1"/>
+
+<!-- Annex Bathroom fixtures -->
+<rect x="420" y="48" width="90" height="54" rx="3" fill="#B0D8F0" stroke="#4A80B0" stroke-width="1.4"/>
+<text font-family="'DM Sans',sans-serif" font-size="7.5" fill="#2A6090" x="465" y="80" text-anchor="middle">BATHTUB</text>
+<rect x="425" y="53" width="80" height="44" rx="2" fill="#80B0D0" opacity=".5"/>
+<circle cx="434" cy="60" r="3" fill="#70A0C0"/>
+<circle cx="498" cy="60" r="3" fill="#70A0C0"/>
+<rect x="420" y="112" width="52" height="24" rx="3" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+<circle cx="446" cy="124" r="4" fill="#9999BB"/>
+<rect x="480" y="112" width="50" height="24" rx="3" fill="#D8EEF8" stroke="#8888AA" stroke-width="1"/>
+<circle cx="505" cy="124" r="5" fill="none" stroke="#8888AA" stroke-width="1"/>
+
+<!-- Annex doors (south face, y=146, opening toward gap/path between annex and house) -->
+<line x1="60" y1="146" x2="98" y2="146" stroke="#D0EAB0" stroke-width="5.5"/>
+<path d="M60 146 Q60 168 98 146" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="60" y1="143" x2="60" y2="149" stroke="#1a1610" stroke-width="2"/>
+<line x1="98" y1="143" x2="98" y2="149" stroke="#1a1610" stroke-width="2"/>
+
+<line x1="202" y1="146" x2="240" y2="146" stroke="#C8E4A8" stroke-width="5.5"/>
+<path d="M202 146 Q202 168 240 146" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="202" y1="143" x2="202" y2="149" stroke="#1a1610" stroke-width="2"/>
+<line x1="240" y1="143" x2="240" y2="149" stroke="#1a1610" stroke-width="2"/>
+
+<line x1="334" y1="146" x2="366" y2="146" stroke="#E8C0E8" stroke-width="5.5"/>
+<path d="M334 146 Q334 168 366 146" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="334" y1="143" x2="334" y2="149" stroke="#1a1610" stroke-width="2"/>
+<line x1="366" y1="143" x2="366" y2="149" stroke="#1a1610" stroke-width="2"/>
+
+<line x1="420" y1="146" x2="452" y2="146" stroke="#B8D0F0" stroke-width="5.5"/>
+<path d="M420 146 Q420 168 452 146" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="420" y1="143" x2="420" y2="149" stroke="#1a1610" stroke-width="2"/>
+<line x1="452" y1="143" x2="452" y2="149" stroke="#1a1610" stroke-width="2"/>
+
+<!-- Annex labels -->
+<text font-family="'DM Sans',sans-serif" font-size="9" font-weight="600" fill="#285010" x="110" y="70" text-anchor="middle">Annex A</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" fill="#406020" x="110" y="82" text-anchor="middle">~13 m²</text>
+
+<!-- Annex room size labels (absolute coords) -->
+<!-- Room A: x=41-181, y=38-146 → cx=111, cy=92 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#1A4008" x="110" y="92" text-anchor="middle">3.7 × 2.0 m</text>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#1A4008" x="110" y="103" text-anchor="middle">7.3 m²</text>
+
+<!-- Room B: x=183-323, cy=92 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#1A4008" x="252" y="92" text-anchor="middle">3.7 × 2.0 m</text>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#1A4008" x="252" y="103" text-anchor="middle">7.3 m²</text>
+
+<!-- Annex Toilet: x=325-401 -->
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#5A1070" x="365" y="92" text-anchor="middle">2.0×2.0m</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="700" fill="#5A1070" x="365" y="103" text-anchor="middle">4.0 m²</text>
+
+<!-- Annex Bathroom: x=403-526 -->
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#1A3070" x="465" y="92" text-anchor="middle">3.2×2.0m</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="700" fill="#1A3070" x="465" y="103" text-anchor="middle">6.4 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="9" font-weight="600" fill="#285010" x="252" y="70" text-anchor="middle">Annex B</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" fill="#406020" x="252" y="82" text-anchor="middle">~13 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" font-weight="600" fill="#6A2080" x="366" y="56" text-anchor="middle">Toilet</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#8A30A0" x="366" y="67" text-anchor="middle">+WC · 4m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" font-weight="600" fill="#205090" x="472" y="48" text-anchor="middle">Bathroom</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#305080" x="472" y="59" text-anchor="middle">5 m²</text>
+
+<!-- ════════════════════════════════════
+     WATER CISTERN (NE area, x=546–640, y=38–148)
+     Big circular top-view — WATER
+════════════════════════════════════ -->
+<rect x="546" y="38" width="100" height="108" fill="#1A5A90" stroke="#0A3A60" stroke-width="2.5" rx="4"/>
+<!-- Tank body - circular top view -->
+<circle cx="596" cy="88" r="44" fill="#2878C0" stroke="#1A5890" stroke-width="2"/>
+<circle cx="596" cy="88" r="36" fill="#3898E0" stroke="#2878C0" stroke-width="1.5"/>
+<circle cx="596" cy="88" r="24" fill="#50A8F0" stroke="#3898E0" stroke-width="1.2"/>
+<circle cx="596" cy="88" r="10" fill="#70C0F8" stroke="#50A8F0" stroke-width="1"/>
+<!-- Water wave lines -->
+<path d="M560 82 Q570 76 580 82 Q590 88 600 82 Q610 76 620 82 Q628 86 632 82" fill="none" stroke="#90D0FF" stroke-width="1.5" opacity=".7"/>
+<path d="M558 92 Q568 86 578 92 Q588 98 598 92 Q608 86 618 92 Q626 96 630 92" fill="none" stroke="#90D0FF" stroke-width="1.5" opacity=".6"/>
+<!-- Cistern label -->
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="500" fill="#FFFFFF" x="596" y="118" text-anchor="middle">WATER</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" fill="#B8E0FF" x="596" y="128" text-anchor="middle">CISTERN</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#90C8F0" x="596" y="138" text-anchor="middle">~6 m²</text>
+<!-- Pipe connection -->
+<rect x="640" y="84" width="14" height="8" rx="2" fill="#1A5890" stroke="#0A3060" stroke-width="1"/>
+<rect x="654" y="86" width="8" height="4" rx="1" fill="#0A2840"/>
+
+<!-- ════════════════════════════════════
+     SEPTIC TANK (NE area, x=660–754, y=38–148)
+     Big — toilet sheets / pollen / waste
+════════════════════════════════════ -->
+<rect x="662" y="38" width="100" height="108" fill="#5A3A08" stroke="#3A2005" stroke-width="2.5" rx="4"/>
+<!-- Tank body - circular top view -->
+<circle cx="712" cy="88" r="44" fill="#7A5018" stroke="#5A3A08" stroke-width="2"/>
+<circle cx="712" cy="88" r="36" fill="#8A6020" stroke="#7A5018" stroke-width="1.5"/>
+<circle cx="712" cy="88" r="24" fill="#9A7028" stroke="#8A6020" stroke-width="1.2"/>
+<circle cx="712" cy="88" r="10" fill="#AA8030" stroke="#9A7028" stroke-width="1"/>
+<!-- Waste pattern lines -->
+<path d="M678 80 Q688 74 698 80 Q708 86 718 80 Q726 76 744 80" fill="none" stroke="#C09040" stroke-width="1.2" opacity=".6"/>
+<path d="M676 92 Q686 86 696 92 Q706 98 716 92 Q726 86 742 92" fill="none" stroke="#C09040" stroke-width="1.2" opacity=".5"/>
+<!-- Septic label -->
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#FFE090" x="712" y="112" text-anchor="middle">SEPTIC</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#E8C870" x="712" y="123" text-anchor="middle">TANK</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#C8A850" x="712" y="133" text-anchor="middle">(Waste/Pollen)</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#C8A850" x="712" y="143" text-anchor="middle">~6 m²</text>
+<!-- Pipe connection -->
+<rect x="648" y="84" width="14" height="8" rx="2" fill="#5A3A08" stroke="#3A2005" stroke-width="1"/>
+<!-- Connection label between cisterns -->
+<line x1="640" y1="88" x2="662" y2="88" stroke="#666" stroke-width="1.5" stroke-dasharray="3 2"/>
+
+<!-- Cisterns title bar -->
+<rect x="546" y="28" width="216" height="14" rx="2" fill="#1a1610"/>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="500" fill="#F0E8D0" x="654" y="38.5" text-anchor="middle" dominant-baseline="middle">UNDERGROUND CISTERNS ZONE</text>
+
+<!-- ════════════════════════════════════
+     NARROW PATH between annex and house (y=146–172)
+     Small garden/access gap
+════════════════════════════════════ -->
+<rect x="28" y="146" width="762" height="28" fill="url(#G)"/>
+<!-- Small gap trees/plants -->
+<circle cx="60"  cy="160" r="8" fill="#3A7020" opacity=".8"/>
+<circle cx="160" cy="158" r="7" fill="#4A8030" opacity=".75"/>
+<circle cx="290" cy="160" r="8" fill="#3A7020" opacity=".8"/>
+<circle cx="440" cy="158" r="7" fill="#4A8030" opacity=".75"/>
+<circle cx="590" cy="160" r="8" fill="#3A7020" opacity=".8"/>
+<circle cx="730" cy="160" r="7" fill="#4A8030" opacity=".75"/>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#2A5010" x="380" y="163" text-anchor="middle">— garden gap between annex and house —</text>
+
+<!-- ════════════════════════════════════
+     LEFT PARKING STRIP (1m = 38px)
+     x=28–66  y=174–618  (house sides)
+════════════════════════════════════ -->
+<rect x="28" y="174" width="38" height="444" fill="url(#PK)" stroke="#888070" stroke-width="1.5"/>
+<!-- Car bay dividers left -->
+<line x1="28" y1="280" x2="66" y2="280" stroke="#B0A890" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="28" y1="386" x2="66" y2="386" stroke="#B0A890" stroke-width="1" stroke-dasharray="6 3"/>
+<line x1="28" y1="492" x2="66" y2="492" stroke="#B0A890" stroke-width="1" stroke-dasharray="6 3"/>
+<!-- Left parking label (rotated) -->
+<rect x="28" y="174" width="38" height="444" fill="none"/>
+<text font-family="'DM Mono',monospace" font-size="7" font-weight="500" fill="#2a5010" x="47" y="396" text-anchor="middle" transform="rotate(-90,47,396)">PATH TO ANNEX  ·  LEFT  ·  1.0 m</text>
+
+
+<!-- ════════════════════════════════════════
+     OUTSIDE SERVICE BLOCK — CORRECTLY SIZED
+     Fits within 300m² parcel.
+
+     House outer wall shrunk: x=66–650 (w=584px=15.33m)
+     Access path: x=650–669  (w=19px=0.50m)
+     Service block: x=669–779 (w=110px=2.89m), y=174–618 (h=444px=8.63m)
+     East garden remnant: x=779–790 (11px=0.29m)
+     Service block area: 2.89m × 8.63m = ~24.9m² ✓
+
+     Rooms (top→bottom):
+       Title bar:   y=174–190   (16px)
+       K.Store:     y=190–288   (98px = 1.90m)  ~5.5m²
+       Kitchen:     y=288–443   (155px = 3.01m) ~8.7m²
+       Bedroom:     y=443–618   (175px = 3.40m) ~9.8m²
+════════════════════════════════════════ -->
+
+<!-- Access path: paved strip between house and service block -->
+<rect x="650" y="174" width="19" height="444" fill="url(#PV)" stroke="#8a8070" stroke-width="1"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#4A5838" x="659" y="396" text-anchor="middle" transform="rotate(-90,659,396)">ACCESS PATH</text>
+
+<!-- East garden remnant (x=779-790) -->
+<rect x="779" y="174" width="11" height="444" fill="url(#G)"/>
+
+<!-- ── SERVICE BLOCK SHELL ── -->
+<rect x="669" y="174" width="110" height="444" fill="#EDE8D8" stroke="#1a1610" stroke-width="3.5" rx="1" filter="url(#DS2)"/>
+
+<!-- Title bar -->
+<rect x="669" y="174" width="110" height="16" rx="1" fill="#1a1610"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" font-weight="700" fill="#F0D880" x="724" y="184" text-anchor="middle" dominant-baseline="middle">SERVICE BLOCK</text>
+
+<!-- ── ZONE FILLS ── -->
+<!-- K.Store: y=190–288 -->
+<rect x="671" y="190" width="106" height="98" fill="#90D8C8"/>
+<!-- Kitchen: y=288–443 -->
+<rect x="671" y="290" width="106" height="151" fill="#FFBB60"/>
+<!-- Bedroom: y=443–616 -->
+<rect x="671" y="443" width="106" height="173" fill="#A8C8E8"/>
+
+<!-- Internal walls -->
+<line x1="669" y1="288" x2="779" y2="288" stroke="#1a1610" stroke-width="3"/>
+<line x1="669" y1="443" x2="779" y2="443" stroke="#1a1610" stroke-width="3"/>
+
+<!-- ── WINDOWS (right outer wall x=779) ── -->
+<rect x="776" y="214" width="3" height="40" fill="#90C8E0" rx="1"/>
+<rect x="776" y="314" width="3" height="50" fill="#90C8E0" rx="1"/>
+<rect x="776" y="476" width="3" height="60" fill="#90C8E0" rx="1"/>
+<!-- Top wall windows -->
+<rect x="690" y="174" width="36" height="3" fill="#90C8E0" rx="1"/>
+
+<!-- ── K.STORE FIXTURES ── -->
+<line x1="673" y1="204" x2="775" y2="204" stroke="#3A7050" stroke-width="1.2"/>
+<line x1="673" y1="218" x2="775" y2="218" stroke="#3A7050" stroke-width=".8" stroke-dasharray="4 2"/>
+<line x1="673" y1="232" x2="775" y2="232" stroke="#3A7050" stroke-width=".8" stroke-dasharray="4 2"/>
+<line x1="673" y1="246" x2="775" y2="246" stroke="#3A7050" stroke-width=".8" stroke-dasharray="4 2"/>
+<line x1="673" y1="260" x2="775" y2="260" stroke="#3A7050" stroke-width=".8" stroke-dasharray="4 2"/>
+<line x1="673" y1="274" x2="775" y2="274" stroke="#3A7050" stroke-width=".8" stroke-dasharray="4 2"/>
+<!-- Storage boxes -->
+<rect x="675" y="206" width="18" height="10" rx="1" fill="#B0C8B0" stroke="#7A9870" stroke-width=".8"/>
+<rect x="697" y="206" width="18" height="10" rx="1" fill="#C0B8A0" stroke="#9A9080" stroke-width=".8"/>
+<rect x="719" y="206" width="18" height="10" rx="1" fill="#B0C8B0" stroke="#7A9870" stroke-width=".8"/>
+<rect x="741" y="206" width="18" height="10" rx="1" fill="#C8D0A0" stroke="#909870" stroke-width=".8"/>
+<rect x="675" y="220" width="14" height="10" rx="1" fill="#B8C8B8" stroke="#809870" stroke-width=".8"/>
+<rect x="692" y="220" width="14" height="10" rx="1" fill="#C8D0A0" stroke="#909870" stroke-width=".8"/>
+<rect x="710" y="220" width="14" height="10" rx="1" fill="#B0C8B0" stroke="#7A9870" stroke-width=".8"/>
+<!-- K.Store label -->
+<text font-family="'DM Mono',monospace" font-size="8.5" font-weight="700" fill="#1A5040" x="724" y="255" text-anchor="middle">K. STORE</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#2A7060" x="724" y="267" text-anchor="middle">~5.5 m²</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#1A5040" x="724" y="278" text-anchor="middle">2.9 × 1.9 m</text>
+
+<!-- ── KITCHEN FIXTURES ── -->
+<!-- Counter top -->
+<rect x="671" y="290" width="106" height="12" rx="1" fill="#D07020" stroke="#904808" stroke-width="1.2"/>
+<!-- Left counter vertical -->
+<rect x="671" y="290" width="12" height="100" rx="1" fill="#D07020" stroke="#904808" stroke-width="1.2"/>
+<!-- Burners -->
+<circle cx="683" cy="316" r="8" fill="#1A1008"/>
+<circle cx="683" cy="316" r="3.5" fill="#0A0808" opacity=".8"/>
+<circle cx="683" cy="336" r="8" fill="#1A1008"/>
+<circle cx="683" cy="336" r="3.5" fill="#0A0808" opacity=".8"/>
+<!-- Sink -->
+<rect x="695" y="293" width="26" height="16" rx="2" fill="#C8E8D8" stroke="#70A890" stroke-width="1.2"/>
+<circle cx="708" cy="301" r="3.5" fill="#80B8A8"/>
+<!-- Fridge -->
+<rect x="750" y="292" width="22" height="40" rx="2" fill="#D0E8F0" stroke="#9090B0" stroke-width="1.2"/>
+<line x1="761" y1="292" x2="761" y2="332" stroke="#9090B0" stroke-width=".6"/>
+<!-- Small dining table + chairs -->
+<rect x="684" y="358" width="66" height="38" rx="3" fill="#C89850" stroke="#9A7030" stroke-width="1.2"/>
+<rect x="684" y="348" width="18" height="12" rx="2" fill="#B08840"/>
+<rect x="714" y="348" width="18" height="12" rx="2" fill="#B08840"/>
+<rect x="684" y="396" width="18" height="12" rx="2" fill="#B08840"/>
+<rect x="714" y="396" width="18" height="12" rx="2" fill="#B08840"/>
+<rect x="674" y="366" width="12" height="18" rx="2" fill="#B08840"/>
+<rect x="748" y="366" width="12" height="18" rx="2" fill="#B08840"/>
+<!-- Kitchen label -->
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#7A3808" x="724" y="432" text-anchor="middle">OUTSIDE</text>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#7A3808" x="724" y="443" text-anchor="middle">KITCHEN</text>
+
+<!-- ── BEDROOM FIXTURES ── -->
+<!-- Bed -->
+<rect x="677" y="452" width="80" height="64" rx="3" fill="#B8C8D8" stroke="#7090A8" stroke-width="1.5"/>
+<rect x="677" y="452" width="80" height="14" rx="2" fill="#8098B0"/>
+<ellipse cx="717" cy="492" rx="24" ry="18" fill="#A0B8D0"/>
+<!-- Bedside table -->
+<rect x="760" y="454" width="14" height="14" rx="2" fill="#B8956A"/>
+<circle cx="767" cy="461" r="3" fill="#C8A870"/>
+<!-- Wardrobe -->
+<rect x="673" y="522" width="104" height="16" rx="2" fill="#A07848" stroke="#806030" stroke-width="1.2"/>
+<line x1="724" y1="522" x2="724" y2="538" stroke="#806030" stroke-width=".8"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#604020" x="700" y="533" text-anchor="middle">WARDROBE</text>
+<!-- Desk -->
+<rect x="675" y="542" width="50" height="14" rx="2" fill="#C8B490" stroke="#907050" stroke-width="1"/>
+<rect x="678" y="544" width="16" height="10" rx="1" fill="#E8E0D0"/>
+<!-- Bedroom label -->
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#0A2840" x="724" y="580" text-anchor="middle">HOUSEKEEPER</text>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#0A2840" x="724" y="592" text-anchor="middle">BEDROOM</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#1A4870" x="724" y="604" text-anchor="middle">~9.8 m²</text>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#1A4870" x="724" y="615" text-anchor="middle">2.9 × 3.4 m</text>
+
+<!-- ── DOORS (west wall x=669) ── -->
+<!-- K.Store door -->
+<line x1="669" y1="198" x2="669" y2="228" stroke="#90D8C8" stroke-width="5.5"/>
+<path d="M669 198 Q649 198 669 228" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="666" y1="198" x2="672" y2="198" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="666" y1="228" x2="672" y2="228" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#1A5040" x="660" y="211" text-anchor="end">entry</text>
+
+<!-- Kitchen door -->
+<line x1="669" y1="300" x2="669" y2="332" stroke="#FFBB60" stroke-width="5.5"/>
+<path d="M669 300 Q649 300 669 332" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="666" y1="300" x2="672" y2="300" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="666" y1="332" x2="672" y2="332" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#904808" x="660" y="314" text-anchor="end">entry</text>
+
+<!-- Bedroom door -->
+<line x1="669" y1="455" x2="669" y2="487" stroke="#A8C8E8" stroke-width="5.5"/>
+<path d="M669 455 Q649 455 669 487" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="666" y1="455" x2="672" y2="455" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="666" y1="487" x2="672" y2="487" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#305080" x="660" y="469" text-anchor="end">entry</text>
+
+<!-- ── CORRIDOR → OUTSIDE path arrow (from new door near WC2 at x=630+16=646 abs, y=370 abs → access path → service block) ── -->
+<!-- Arrow from corridor right exit door down the access path to K.Store -->
+<path d="M659 370 Q663 290 669 220" fill="none" stroke="#2A7060" stroke-width="1.4" stroke-dasharray="5 3" opacity=".85"/>
+<polygon points="666,222 669,212 672,222" fill="#2A7060" opacity=".85"/>
+<!-- Arrow to Kitchen -->
+<path d="M659 370 Q663 340 669 310" fill="none" stroke="#D07020" stroke-width="1.4" stroke-dasharray="5 3" opacity=".85"/>
+<polygon points="666,312 669,302 672,312" fill="#D07020" opacity=".85"/>
+<!-- Arrow to Bedroom -->
+<path d="M659 370 Q663 430 669 468" fill="none" stroke="#4080A0" stroke-width="1.4" stroke-dasharray="5 3" opacity=".85"/>
+<polygon points="666,465 669,476 672,465" fill="#4080A0" opacity=".85"/>
+
+<!-- Dimension for service block -->
+<line x1="669" y1="628" x2="779" y2="628" stroke="#555" stroke-width=".8" marker-start="url(#DA)" marker-end="url(#DA)"/>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#444" x="724" y="638" text-anchor="middle">2.9 m</text>
+
+
+     (15.33m × 8.63m → with wall thickness ≈ 132m² internal)
+     House rooms via transform: original x=50 y=48
+     New: x=66, y=174 → translate(66-50, 174-48) = translate(+16, +126)
+════════════════════════════════════ -->
+
+<rect x="66" y="174" width="584" height="444" fill="#EDE8DC" stroke="#1a1610" stroke-width="5.5" rx="2" filter="url(#DS)"/>
+
+<g transform="translate(16, 126)">
+<!-- ── ROOM FILLS ── -->
+<rect x="53" y="51" width="47" height="190" fill="#C9A0DC"/>
+<rect x="101" y="51" width="168" height="190" fill="#B8D4ED"/>
+<rect x="271" y="51" width="168" height="190" fill="#B8D4ED"/>
+<rect x="441" y="51" width="138" height="190" fill="#B8D4ED"/>
+<rect x="581" y="51" width="47" height="190" fill="#E1BEE7"/>
+<rect x="53" y="244" width="216" height="46" fill="#DDD5C8"/>
+<rect x="269" y="244" width="361" height="46" fill="#E8E0D4"/>
+<rect x="53" y="293" width="162" height="229" fill="#C8E6C9"/>
+<rect x="218" y="293" width="197" height="137" fill="#F5E878"/>
+<rect x="218" y="432" width="137" height="90" fill="#C8BAEC"/>
+<rect x="358" y="432" width="57" height="90" fill="#EDE8DE"/>
+<rect x="418" y="293" width="212" height="122" fill="#F5A840"/>
+<rect x="558" y="342" width="72" height="73" fill="#BADED8"/>
+<rect x="418" y="418" width="140" height="104" fill="#B8D4ED"/>
+<rect x="558" y="418" width="72" height="104" fill="#F0B0C8"/>
+
+<!-- ── WALLS ── -->
+<line x1="100" y1="48" x2="100" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="269" y1="48" x2="269" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="439" y1="48" x2="439" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="579" y1="48" x2="579" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="53"  y1="244" x2="232" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="267" y1="244" x2="269" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="269" y1="244" x2="630" y2="244" stroke="#1a1610" stroke-width="4.5"/>
+<rect x="53" y="240.5" width="179" height="6.5" fill="url(#H)"/>
+<rect x="265.5" y="244" width="7" height="46" fill="#1a1610"/>
+<line x1="53" y1="290" x2="630" y2="290" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="215" y1="290" x2="215" y2="522" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="415" y1="290" x2="415" y2="522" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="415" y1="415" x2="630" y2="415" stroke="#1a1610" stroke-width="4.5"/>
+<line x1="558" y1="342" x2="558" y2="415" stroke="#1a1610" stroke-width="3.5"/>
+<line x1="558" y1="342" x2="630" y2="342" stroke="#1a1610" stroke-width="3.5"/>
+<line x1="215" y1="430" x2="415" y2="430" stroke="#1a1610" stroke-width="3.5"/>
+<line x1="355" y1="430" x2="355" y2="522" stroke="#1a1610" stroke-width="3.5"/>
+<line x1="558" y1="415" x2="558" y2="522" stroke="#1a1610" stroke-width="3.5"/>
+
+<!-- ── WINDOWS ── -->
+<rect x="50"  y="48" width="4"  height="36" fill="#90C8E0" rx="1"/>
+<rect x="128" y="48" width="58" height="4"  fill="#90C8E0" rx="1"/>
+<rect x="297" y="48" width="58" height="4"  fill="#90C8E0" rx="1"/>
+<rect x="462" y="48" width="52" height="4"  fill="#90C8E0" rx="1"/>
+<rect x="628" y="85" width="4"  height="38" fill="#90C8E0" rx="1"/>
+<rect x="50"  y="350" width="4" height="52" fill="#90C8E0" rx="1"/>
+<rect x="452" y="290" width="58" height="4" fill="#90C8E0" rx="1"/>
+<rect x="438" y="520" width="52" height="4" fill="#90C8E0" rx="1"/>
+<rect x="235" y="520" width="52" height="4" fill="#90C8E0" rx="1"/>
+
+<!-- ── DOORS ── -->
+<!-- WC1 door inside BR1 -->
+<line x1="100" y1="200" x2="100" y2="230" stroke="#C9A0DC" stroke-width="5.5"/>
+<path d="M100 200 Q78 200 100 230" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="97"  y1="200" x2="103" y2="200" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="97"  y1="230" x2="103" y2="230" stroke="#1a1610" stroke-width="2.5"/>
+<!-- BR1 entry right side near partition -->
+<line x1="232" y1="244" x2="267" y2="244" stroke="#B8D4ED" stroke-width="5.5"/>
+<path d="M232 244 Q232 220 267 244" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="232" y1="241" x2="232" y2="247" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="267" y1="241" x2="267" y2="247" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#0a2840" x="249" y="256" text-anchor="middle">entry</text>
+<!-- Partition door -->
+<line x1="269" y1="255" x2="269" y2="281" stroke="#DDD5C8" stroke-width="5.5"/>
+<path d="M269 255 Q292 255 269 281" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="266" y1="255" x2="272" y2="255" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="266" y1="281" x2="272" y2="281" stroke="#1a1610" stroke-width="2.5"/>
+<!-- BR2 entry right -->
+<line x1="401" y1="244" x2="436" y2="244" stroke="#B8D4ED" stroke-width="5.5"/>
+<path d="M401 244 Q401 220 436 244" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="401" y1="241" x2="401" y2="247" stroke="#1a1610" stroke-width="2"/>
+<line x1="436" y1="241" x2="436" y2="247" stroke="#1a1610" stroke-width="2"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#0a2840" x="418" y="256" text-anchor="middle">entry</text>
+<!-- BR3 entry right -->
+<line x1="542" y1="244" x2="577" y2="244" stroke="#B8D4ED" stroke-width="5.5"/>
+<path d="M542 244 Q542 220 577 244" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="542" y1="241" x2="542" y2="247" stroke="#1a1610" stroke-width="2"/>
+<line x1="577" y1="241" x2="577" y2="247" stroke="#1a1610" stroke-width="2"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#0a2840" x="559" y="256" text-anchor="middle">entry</text>
+<!-- WC2 entry right -->
+<line x1="594" y1="244" x2="626" y2="244" stroke="#E1BEE7" stroke-width="5.5"/>
+<path d="M594 244 Q594 220 626 244" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="594" y1="241" x2="594" y2="247" stroke="#1a1610" stroke-width="2"/>
+<line x1="626" y1="241" x2="626" y2="247" stroke="#1a1610" stroke-width="2"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#6A20A0" x="610" y="256" text-anchor="middle">entry</text>
+<!-- Dining entry right -->
+<line x1="378" y1="290" x2="413" y2="290" stroke="#F5E878" stroke-width="5.5"/>
+<path d="M378 290 Q378 267 413 290" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="378" y1="287" x2="378" y2="293" stroke="#1a1610" stroke-width="2"/>
+<line x1="413" y1="287" x2="413" y2="293" stroke="#1a1610" stroke-width="2"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#5a3000" x="395" y="302" text-anchor="middle">entry</text>
+<!-- Kitchen entry -->
+<line x1="435" y1="290" x2="470" y2="290" stroke="#F5A840" stroke-width="5.5"/>
+<path d="M435 290 Q435 267 470 290" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="435" y1="287" x2="435" y2="293" stroke="#1a1610" stroke-width="2"/>
+<line x1="470" y1="287" x2="470" y2="293" stroke="#1a1610" stroke-width="2"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#333" x="452" y="302" text-anchor="middle">entry</text>
+<!-- K.Store door -->
+<line x1="572" y1="342" x2="602" y2="342" stroke="#F5A840" stroke-width="4.5"/>
+<path d="M572 342 Q572 318 602 342" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="572" y1="339" x2="572" y2="345" stroke="#1a1610" stroke-width="2"/>
+<line x1="602" y1="339" x2="602" y2="345" stroke="#1a1610" stroke-width="2"/>
+<!-- Salon↔Dining -->
+<line x1="215" y1="348" x2="215" y2="390" stroke="#F5E878" stroke-width="5.5"/>
+<path d="M215 348 Q193 348 215 390" fill="none" stroke="#1E7020" stroke-width="2.2" stroke-dasharray="5 2"/>
+<path d="M215 348 Q237 348 215 390" fill="none" stroke="#6a4000" stroke-width="2.2" stroke-dasharray="5 2"/>
+<line x1="212" y1="348" x2="218" y2="348" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="212" y1="390" x2="218" y2="390" stroke="#1a1610" stroke-width="2.5"/>
+
+
+
+<!-- Main front door (left side south wall — main hallway entry) -->
+<line x1="62" y1="520" x2="101" y2="520" stroke="#C8E6C9" stroke-width="5.5"/>
+<path d="M62 520 Q62 497 101 520" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="62"  y1="517" x2="62"  y2="523" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="101" y1="517" x2="101" y2="523" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#1a1610" x="82" y="537" text-anchor="middle">Main entry</text>
+
+<!-- ══ CORRIDOR → OUTSIDE DOOR near WC2 (right end of corridor) ══
+     Shared corridor right wall: x=630 (transform) = absolute x=646.
+     House right wall now at x=650 absolute (x=634 in transform).
+     Door on RIGHT wall of corridor at x=630, y=252–282 (transform).
+     Swings rightward (east) into the access path leading to service block.
+     This is the official indoor→outside passage next to WC2.
+-->
+<line x1="630" y1="252" x2="630" y2="282" stroke="#E8E0D4" stroke-width="5.5"/>
+<path d="M630 252 Q652 252 630 282" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="627" y1="252" x2="633" y2="252" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="627" y1="282" x2="633" y2="282" stroke="#1a1610" stroke-width="2.5"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" font-weight="600" fill="#C07020" x="642" y="261" text-anchor="start">outside</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" font-weight="600" fill="#C07020" x="642" y="272" text-anchor="start">exit →</text>
+<!-- Study←Dining -->
+<line x1="232" y1="430" x2="265" y2="430" stroke="#F5E878" stroke-width="5"/>
+<path d="M232 430 Q232 452 265 430" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="4 2"/>
+<line x1="232" y1="427" x2="232" y2="433" stroke="#1a1610" stroke-width="2"/>
+<line x1="265" y1="427" x2="265" y2="433" stroke="#1a1610" stroke-width="2"/>
+<!-- Dining→Passage -->
+<line x1="365" y1="430" x2="400" y2="430" stroke="#F5E878" stroke-width="5.5"/>
+<path d="M365 430 Q365 452 400 430" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="365" y1="427" x2="365" y2="433" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="400" y1="427" x2="400" y2="433" stroke="#1a1610" stroke-width="2.5"/>
+<!-- Passage→BR4 -->
+<line x1="415" y1="440" x2="415" y2="468" stroke="#EDE8DE" stroke-width="5.5"/>
+<path d="M415 440 Q437 440 415 468" fill="none" stroke="#1a1610" stroke-width="1.8" stroke-dasharray="4 2"/>
+<line x1="412" y1="440" x2="418" y2="440" stroke="#1a1610" stroke-width="2.5"/>
+<line x1="412" y1="468" x2="418" y2="468" stroke="#1a1610" stroke-width="2.5"/>
+<!-- ES4←BR4 -->
+<line x1="558" y1="430" x2="558" y2="460" stroke="#B8D4ED" stroke-width="5"/>
+<path d="M558 430 Q536 430 558 460" fill="none" stroke="#1a1610" stroke-width="1.5" stroke-dasharray="3 2"/>
+<line x1="555" y1="430" x2="561" y2="430" stroke="#1a1610" stroke-width="2"/>
+<line x1="555" y1="460" x2="561" y2="460" stroke="#1a1610" stroke-width="2"/>
+
+<!-- ── WC FIXTURES ── -->
+<ellipse cx="76" cy="96" rx="14" ry="18" fill="#F4F4FC" stroke="#7755AA" stroke-width="1.5"/>
+<rect x="62" y="78" width="28" height="12" rx="3" fill="#F4F4FC" stroke="#7755AA" stroke-width="1.2"/>
+<rect x="63" y="152" width="26" height="20" rx="3" fill="#F4F4FC" stroke="#7755AA" stroke-width="1.2"/>
+<circle cx="76" cy="162" r="3.5" fill="#9977CC"/>
+<rect x="63" y="124" width="26" height="24" rx="3" fill="#D8EEF8" stroke="#7755AA" stroke-width="1"/>
+<circle cx="76" cy="136" r="4.5" fill="none" stroke="#7755AA" stroke-width="1"/>
+<ellipse cx="604" cy="96" rx="14" ry="18" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.5"/>
+<rect x="590" y="78" width="28" height="12" rx="3" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+<rect x="591" y="152" width="26" height="20" rx="3" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+<circle cx="603" cy="162" r="3.5" fill="#9999BB"/>
+<rect x="591" y="124" width="26" height="24" rx="3" fill="#D8EEF8" stroke="#8888AA" stroke-width="1"/>
+<circle cx="604" cy="136" r="4.5" fill="none" stroke="#8888AA" stroke-width="1"/>
+
+<!-- ── FURNITURE ── -->
+<!-- BR1 -->
+<rect x="112" y="58" width="92" height="70" rx="3" fill="#D4C4A8" stroke="#8A7450" stroke-width="1.2"/>
+<rect x="112" y="58" width="92" height="14" rx="2" fill="#A89070"/>
+<ellipse cx="158" cy="107" rx="23" ry="17" fill="#C0B090"/>
+<rect x="208" y="62" width="14" height="14" rx="2" fill="#B8956A"/>
+<rect x="108" y="62" width="5" height="14" rx="2" fill="#B8956A"/>
+<rect x="112" y="148" width="106" height="16" rx="2" fill="#A07848"/>
+<rect x="226" y="148" width="34" height="20" rx="2" fill="#C0A880"/>
+<rect x="112" y="168" width="48" height="12" rx="2" fill="#C8B490"/>
+<line x1="245" y1="192" x2="168" y2="192" stroke="#4A7AA0" stroke-width="1.4" stroke-dasharray="5 3" opacity=".65"/>
+<polygon points="168,188 160,192 168,196" fill="#4A7AA0" opacity=".65"/>
+<!-- BR2 -->
+<rect x="282" y="58" width="88" height="68" rx="3" fill="#C8D8E8" stroke="#7090B0" stroke-width="1.2"/>
+<rect x="282" y="58" width="88" height="13" rx="2" fill="#8090A8"/>
+<ellipse cx="326" cy="105" rx="21" ry="16" fill="#B0C0D8"/>
+<rect x="282" y="148" width="102" height="16" rx="2" fill="#A07848"/>
+<rect x="392" y="50" width="30" height="84" rx="2" fill="#B09870" stroke="#806040" stroke-width="1"/>
+<line x1="392" y1="68" x2="422" y2="68" stroke="#806040" stroke-width=".6"/>
+<line x1="392" y1="86" x2="422" y2="86" stroke="#806040" stroke-width=".6"/>
+<line x1="392" y1="106" x2="422" y2="106" stroke="#806040" stroke-width=".6"/>
+<rect x="284" y="168" width="46" height="12" rx="2" fill="#C8B490"/>
+<line x1="413" y1="192" x2="336" y2="192" stroke="#4A7AA0" stroke-width="1.4" stroke-dasharray="5 3" opacity=".65"/>
+<polygon points="336,188 328,192 336,196" fill="#4A7AA0" opacity=".65"/>
+<!-- BR3 -->
+<rect x="450" y="58" width="78" height="64" rx="3" fill="#C8D8E8" stroke="#7090B0" stroke-width="1.2"/>
+<rect x="450" y="58" width="78" height="13" rx="2" fill="#8090A8"/>
+<ellipse cx="489" cy="100" rx="18" ry="14" fill="#B0C0D8"/>
+<rect x="450" y="144" width="86" height="15" rx="2" fill="#A07848"/>
+<rect x="450" y="163" width="42" height="12" rx="2" fill="#C8B490"/>
+<line x1="553" y1="192" x2="494" y2="192" stroke="#4A7AA0" stroke-width="1.4" stroke-dasharray="5 3" opacity=".65"/>
+<polygon points="494,188 486,192 494,196" fill="#4A7AA0" opacity=".65"/>
+<!-- Salon -->
+<rect x="62" y="374" width="104" height="38" rx="5" fill="#C8B890" stroke="#908060" stroke-width="1.5"/>
+<rect x="62" y="366" width="14" height="46" rx="4" fill="#B8A880"/>
+<rect x="62" y="366" width="104" height="11" rx="4" fill="#A89870"/>
+<rect x="76" y="420" width="62" height="26" rx="3" fill="#D4C4A0"/>
+<rect x="60" y="456" width="108" height="10" rx="2" fill="#1a1610" opacity=".8"/>
+<rect x="86" y="446" width="54" height="10" rx="2" fill="#181820" opacity=".7"/>
+<circle cx="176" cy="367" r="7" fill="#4A8A3A" opacity=".8"/>
+<!-- Dining table -->
+<rect x="228" y="340" width="152" height="48" rx="4" fill="#7A5030" stroke="#4A2A0A" stroke-width="1.5"/>
+<rect x="238" y="330" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="264" y="330" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="290" y="330" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="316" y="330" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="342" y="330" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="238" y="388" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="264" y="388" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="290" y="388" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="316" y="388" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="342" y="388" width="15" height="10" rx="2" fill="#6A4020"/>
+<rect x="218" y="349" width="10" height="18" rx="2" fill="#6A4020"/>
+<rect x="218" y="371" width="10" height="18" rx="2" fill="#6A4020"/>
+<rect x="370" y="349" width="10" height="18" rx="2" fill="#6A4020"/>
+<rect x="370" y="371" width="10" height="18" rx="2" fill="#6A4020"/>
+<!-- Study desks -->
+<rect x="226" y="460" width="26" height="10" rx="2" fill="#9880C8"/>
+<rect x="224" y="450" width="10" height="20" rx="2" fill="#9880C8"/>
+<rect x="256" y="460" width="26" height="10" rx="2" fill="#9880C8"/>
+<rect x="286" y="460" width="26" height="10" rx="2" fill="#9880C8"/>
+<rect x="314" y="460" width="24" height="10" rx="2" fill="#9880C8"/>
+<rect x="336" y="450" width="10" height="20" rx="2" fill="#9880C8"/>
+<rect x="228" y="462" width="12" height="7" rx="1" fill="#D0D8F8"/>
+<rect x="258" y="462" width="12" height="7" rx="1" fill="#D0D8F8"/>
+<rect x="288" y="462" width="12" height="7" rx="1" fill="#D0D8F8"/>
+<rect x="316" y="462" width="12" height="7" rx="1" fill="#D0D8F8"/>
+<!-- Kitchen -->
+<rect x="422" y="295" width="190" height="18" rx="3" fill="#D87828" stroke="#A05010" stroke-width="1.5"/>
+<rect x="422" y="295" width="18" height="90" rx="3" fill="#D87828" stroke="#A05010" stroke-width="1.5"/>
+<circle cx="437" cy="316" r="6.5" fill="#1A1008"/>
+<circle cx="437" cy="316" r="3" fill="#0A0808" opacity=".8"/>
+<circle cx="437" cy="334" r="6.5" fill="#1A1008"/>
+<circle cx="437" cy="334" r="3" fill="#0A0808" opacity=".8"/>
+<rect x="472" y="298" width="25" height="13" rx="2" fill="#C8E8D8"/>
+<circle cx="484" cy="304" r="3" fill="#80B8A8"/>
+<rect x="605" y="297" width="16" height="42" rx="3" fill="#D0E8F0"/>
+<rect x="448" y="334" width="86" height="25" rx="4" fill="#C07020"/>
+<text font-family="'DM Sans',sans-serif" font-size="6" fill="#502808" x="491" y="350" text-anchor="middle">ISLAND</text>
+<line x1="562" y1="350" x2="626" y2="350" stroke="#3A7050" stroke-width="1"/>
+<line x1="562" y1="361" x2="626" y2="361" stroke="#3A7050" stroke-width=".7" stroke-dasharray="3 2"/>
+<line x1="562" y1="372" x2="626" y2="372" stroke="#3A7050" stroke-width=".7" stroke-dasharray="3 2"/>
+<!-- BR4 -->
+<rect x="424" y="464" width="106" height="24" rx="3" fill="#B8C8E0" stroke="#708098" stroke-width="1.2"/>
+<rect x="424" y="464" width="106" height="9" rx="2" fill="#8898B0"/>
+<ellipse cx="477" cy="482" rx="24" ry="9" fill="#A0B8D0"/>
+<rect x="424" y="420" width="82" height="12" rx="2" fill="#A07848"/>
+<ellipse cx="577" cy="443" rx="11" ry="14" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+<rect x="565" y="429" width="23" height="10" rx="2" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+<rect x="566" y="470" width="20" height="15" rx="3" fill="#F4F4FC" stroke="#8888AA" stroke-width="1.2"/>
+
+<!-- ── ROOM LABELS ── -->
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#4A1080" x="76" y="64" text-anchor="middle">WC 1</text>
+<text font-family="'DM Sans',sans-serif" font-size="6" fill="#4A1080" x="76" y="234" text-anchor="middle">via BR1</text>
+<text font-family="'DM Sans',sans-serif" font-size="10.5" font-weight="600" fill="#0A2840" x="183" y="112" text-anchor="middle">Bedroom 1</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" fill="#1A4A70" x="183" y="125" text-anchor="middle">Owner · 22 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="10.5" font-weight="600" fill="#0A2840" x="354" y="112" text-anchor="middle">Bedroom 2</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" fill="#1A4A70" x="354" y="125" text-anchor="middle">Child 1 · 22 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="10.5" font-weight="600" fill="#0A2840" x="509" y="112" text-anchor="middle">Bedroom 3</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" fill="#1A4A70" x="509" y="125" text-anchor="middle">Child 2 · 18 m²</text>
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#4A1060" x="604" y="64" text-anchor="middle">WC 2</text>
+<text font-family="'DM Sans',sans-serif" font-size="6" fill="#4A1060" x="604" y="234" text-anchor="middle">BR2+BR3</text>
+<text font-family="'DM Sans',sans-serif" font-size="7" fill="#7A3000" x="160" y="267" text-anchor="middle">Private corridor</text>
+<text font-family="'DM Sans',sans-serif" font-size="7" fill="#4A3820" x="438" y="267" text-anchor="middle">Shared corridor · BR2 · BR3 · Dining · Kitchen · WC2</text>
+<text font-family="'DM Sans',sans-serif" font-size="11" font-weight="600" fill="#0A3010" x="134" y="313" text-anchor="middle">Salon</text>
+<text font-family="'DM Sans',sans-serif" font-size="8.5" fill="#1A5020" x="134" y="326" text-anchor="middle">30 m² · Living room</text>
+<text font-family="'DM Sans',sans-serif" font-size="10.5" font-weight="600" fill="#3A2000" x="313" y="304" text-anchor="middle">Dining · 18 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="9.5" font-weight="600" fill="#3A1880" x="284" y="446" text-anchor="middle">Study · 10 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="7" fill="#4A7AA0" x="384" y="466" text-anchor="middle">Passage</text>
+<text font-family="'DM Sans',sans-serif" font-size="10.5" font-weight="600" fill="#4A1800" x="492" y="304" text-anchor="middle">Kitchen · 17 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="8" font-weight="600" fill="#1A3A00" x="591" y="355" text-anchor="middle">K. Store</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#1A3A00" x="591" y="366" text-anchor="middle">5 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="10" font-weight="600" fill="#0A2840" x="482" y="430" text-anchor="middle">Bedroom 4</text>
+<text font-family="'DM Sans',sans-serif" font-size="8" fill="#1A4A70" x="482" y="442" text-anchor="middle">Guest · 14 m²</text>
+<text font-family="'DM Sans',sans-serif" font-size="8" font-weight="600" fill="#701030" x="590" y="428" text-anchor="middle">En-suite 4</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#901840" x="590" y="439" text-anchor="middle">5 m²</text>
+
+<!-- ══════════════════════════════════════
+     ROOM SIZE LABELS  (W × H = Area)
+     Added in transform group translate(16,126)
+══════════════════════════════════════ -->
+
+<!-- WC 1 -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#3A0870" x="76" y="167" text-anchor="middle">1.2×3.7m</text>
+<text font-family="'DM Mono',monospace" font-size="6" font-weight="700" fill="#3A0870" x="76" y="177" text-anchor="middle">4.6 m²</text>
+
+<!-- Bedroom 1 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#0A2840" x="185" y="200" text-anchor="middle">4.4 × 3.7 m</text>
+<rect x="158" y="203" width="54" height="15" rx="3" fill="#0A2840" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#0A2840" x="185" y="215" text-anchor="middle">16.3 m²</text>
+
+<!-- Bedroom 2 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#0A2840" x="355" y="200" text-anchor="middle">4.4 × 3.7 m</text>
+<rect x="328" y="203" width="54" height="15" rx="3" fill="#0A2840" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#0A2840" x="355" y="215" text-anchor="middle">16.3 m²</text>
+
+<!-- Bedroom 3 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#0A2840" x="510" y="200" text-anchor="middle">3.6 × 3.7 m</text>
+<rect x="483" y="203" width="54" height="15" rx="3" fill="#0A2840" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#0A2840" x="510" y="215" text-anchor="middle">13.4 m²</text>
+
+<!-- WC 2 -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#3A0860" x="604" y="167" text-anchor="middle">1.2×3.7m</text>
+<text font-family="'DM Mono',monospace" font-size="6" font-weight="700" fill="#3A0860" x="604" y="177" text-anchor="middle">4.6 m²</text>
+
+<!-- Corridor left -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#5A3800" x="161" y="275" text-anchor="middle">5.7×0.9m · 5.1m²</text>
+
+<!-- Corridor right -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#3A2810" x="449" y="275" text-anchor="middle">9.5 × 0.9 m  ·  8.5 m²</text>
+
+<!-- Salon -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#0A3010" x="134" y="368" text-anchor="middle">4.3 × 4.4 m</text>
+<rect x="107" y="371" width="54" height="15" rx="3" fill="#0A3010" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#0A3010" x="134" y="383" text-anchor="middle">18.9 m²</text>
+
+<!-- Dining -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#3A2000" x="316" y="310" text-anchor="middle">5.2 × 2.7 m</text>
+<rect x="289" y="313" width="54" height="15" rx="3" fill="#3A2000" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#3A2000" x="316" y="325" text-anchor="middle">13.8 m²</text>
+
+<!-- Study -->
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#2A1060" x="286" y="465" text-anchor="middle">3.6 × 1.7 m</text>
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="700" fill="#2A1060" x="286" y="476" text-anchor="middle">6.3 m²</text>
+
+<!-- Passage -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#3A5070" x="386" y="462" text-anchor="middle">1.5×1.7m</text>
+<text font-family="'DM Mono',monospace" font-size="6" font-weight="700" fill="#3A5070" x="386" y="473" text-anchor="middle">2.6 m²</text>
+
+<!-- Kitchen -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#4A1800" x="488" y="319" text-anchor="middle">5.6 × 2.4 m</text>
+<rect x="461" y="322" width="54" height="15" rx="3" fill="#4A1800" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#4A1800" x="488" y="334" text-anchor="middle">13.2 m²</text>
+
+<!-- K.Store indoor -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#1A3A00" x="594" y="390" text-anchor="middle">1.9×1.4m</text>
+<text font-family="'DM Mono',monospace" font-size="6" font-weight="700" fill="#1A3A00" x="594" y="400" text-anchor="middle">2.7 m²</text>
+
+<!-- Bedroom 4 -->
+<text font-family="'DM Mono',monospace" font-size="7" fill="#0A2840" x="488" y="456" text-anchor="middle">3.7 × 2.0 m</text>
+<rect x="461" y="459" width="54" height="15" rx="3" fill="#0A2840" opacity=".10"/>
+<text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#0A2840" x="488" y="471" text-anchor="middle">7.4 m²</text>
+
+<!-- En-suite 4 -->
+<text font-family="'DM Mono',monospace" font-size="5.5" fill="#601020" x="594" y="454" text-anchor="middle">1.9×2.0m</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" font-weight="700" fill="#601020" x="594" y="465" text-anchor="middle">3.8 m²</text>
+
+</g>
+<!-- END house group -->
+
+<!-- ════════════════════════════════════
+     BALCONY (south face of house)
+     x=66  y=618–668  w=690  h=50
+════════════════════════════════════ -->
+<rect x="66" y="618" width="584" height="50" fill="#F0D888" stroke="#1a1610" stroke-width="2.5" rx="1"/>
+<!-- Railing -->
+<line x1="66"  y1="627" x2="650" y2="627" stroke="#C8A830" stroke-width="1.8" stroke-dasharray="9 4"/>
+<line x1="66"  y1="661" x2="650" y2="661" stroke="#C8A830" stroke-width="1.8" stroke-dasharray="9 4"/>
+<line x1="114" y1="618" x2="114" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+<line x1="200" y1="618" x2="200" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+<line x1="290" y1="618" x2="290" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+<line x1="380" y1="618" x2="380" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+<line x1="470" y1="618" x2="470" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+<line x1="560" y1="618" x2="560" y2="666" stroke="#B09028" stroke-width="1.2" opacity=".7"/>
+
+<circle cx="90"  cy="643" r="8" fill="#4A8A2A" opacity=".85"/>
+<circle cx="180" cy="643" r="8" fill="#5A9A3A" opacity=".80"/>
+<circle cx="330" cy="643" r="8" fill="#4A8A2A" opacity=".85"/>
+<circle cx="500" cy="643" r="8" fill="#5A9A3A" opacity=".80"/>
+<circle cx="700" cy="643" r="8" fill="#4A8A2A" opacity=".85"/>
+<rect x="380" y="630" width="30" height="20" rx="3" fill="#C8A878" stroke="#907848" stroke-width="1"/>
+<circle cx="370" cy="641" r="9" fill="#B89870" stroke="#907848" stroke-width="1"/>
+<circle cx="422" cy="641" r="9" fill="#B89870" stroke="#907848" stroke-width="1"/>
+<text font-family="'DM Mono',monospace" font-size="8.5" font-weight="500" fill="#5A3800" x="411" y="640" text-anchor="middle">BALCONY / FRONT TERRACE · 14 m²</text>
+
+<!-- ══════════════════════════════════════════════════
+     SALON ENTRY DOOR — DRAWN ON TOP OF BALCONY
+     
+     The salon occupies x=69–231 (absolute), south wall y=618.
+     Door gap in wall: x=183–233 (50px wide).
+     Arc swings DOWN into balcony (y=618→658).
+     Drawn AFTER balcony so it's visible on top.
+══════════════════════════════════════════════════ -->
+
+<!-- Step 1: Repaint the wall segments left and right of the door gap
+     over the balcony fill so the wall is clearly visible -->
+<line x1="66"  y1="618" x2="183" y2="618" stroke="#1a1610" stroke-width="6"/>
+
+<!-- Step 2: Fill the door gap with balcony colour (clear the wall there) -->
+<rect x="184" y="612" width="48" height="12" fill="#F0D888"/>
+
+<!-- Step 3: Bold orange door threshold bar -->
+<rect x="184" y="615" width="48" height="6" rx="2" fill="#E07820" stroke="#A04800" stroke-width="1"/>
+
+<!-- Step 4: Door frame posts (vertical lines either side of gap) -->
+<line x1="184" y1="608" x2="184" y2="626" stroke="#1a1610" stroke-width="3.5"/>
+<line x1="232" y1="608" x2="232" y2="626" stroke="#1a1610" stroke-width="3.5"/>
+
+<!-- Step 5: Door arc — large bold arc swinging into balcony (south) -->
+<path d="M184 618 Q184 660 232 618"
+      fill="rgba(144,200,120,0.45)"
+      stroke="#1A7A18" stroke-width="3.5"/>
+
+<!-- Step 6: Door label inside balcony -->
+<rect x="178" y="627" width="60" height="28" rx="4" fill="rgba(255,255,255,0.85)" stroke="#E07820" stroke-width="1.5"/>
+<text font-family="'DM Mono',monospace" font-size="8.5" font-weight="700"
+      fill="#C05010" x="208" y="640" text-anchor="middle">SALON</text>
+<text font-family="'DM Mono',monospace" font-size="8.5" font-weight="700"
+      fill="#C05010" x="208" y="651" text-anchor="middle">ENTRY</text>
+
+<!-- Step 7: Arrow on balcony pointing up into salon -->
+<line x1="208" y1="663" x2="208" y2="628" stroke="#E07820" stroke-width="2.5" stroke-dasharray="4 2"/>
+<polygon points="203,630 208,619 213,630" fill="#E07820"/>
+<!-- Steps -->
+<rect x="180" y="666" width="90" height="12" fill="#C8C0B0" stroke="#888" stroke-width="1.5"/>
+<rect x="188" y="678" width="74" height="8"  fill="#B8B0A0" stroke="#888" stroke-width="1.5"/>
+<text font-family="'DM Mono',monospace" font-size="6" fill="#666" x="225" y="672" text-anchor="middle">steps</text>
+
+<!-- ════════════════════════════════════
+     PAVED APPROACH ZONE (y=686–730)
+     This is where people/cars walk from gate to main entry
+════════════════════════════════════ -->
+<rect x="28" y="686" width="762" height="50" fill="url(#PV)" stroke="#888" stroke-width="1.2"/>
+<text font-family="'DM Mono',monospace" font-size="7.5" fill="#4A4838" x="411" y="713" text-anchor="middle">PAVED APPROACH  ·  Parking bays left &amp; right of gate  ·  20 m × 1.4 m</text>
+
+<!-- ════════════════════════════════════
+     VEHICLE APPROACH ROAD (y=730–770)
+     Leading from gate to parking strips
+════════════════════════════════════ -->
+<rect x="28" y="736" width="762" height="34" fill="url(#RD)"/>
+<!-- Road lane markings -->
+<line x1="28" y1="753" x2="792" y2="753" stroke="#E8E0C8" stroke-width="1.8" stroke-dasharray="16 8" opacity=".7"/>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#F0E8D0" x="411" y="758" text-anchor="middle" opacity=".8">← VEHICLE ENTRY ROAD  ·  CARS PARK LEFT AND RIGHT OF GATE →</text>
+
+<!-- ════════════════════════════════════
+     PARKING BAYS — LEFT AND RIGHT OF GATE
+     Gate pillars: left at x=296, right at x=508+18=526
+     Left parking bay: x=108–244  y=690–770 (in paved+road zone)
+     Right parking bay: x=578–714 y=690–770
+     Cars parked horizontally (nose toward house/balcony)
+════════════════════════════════════ -->
+
+<!-- LEFT PARKING BAY (left of gate) -->
+<rect x="100" y="692" width="186" height="76" fill="#B8B0A0" stroke="#888070" stroke-width="1.5" rx="2"/>
+<!-- Bay marking lines -->
+<line x1="100" y1="692" x2="100" y2="768" stroke="#F0E8D0" stroke-width="1.5" opacity=".7"/>
+<line x1="286" y1="692" x2="286" y2="768" stroke="#F0E8D0" stroke-width="1.5" opacity=".7"/>
+<line x1="100" y1="730" x2="286" y2="730" stroke="#F0E8D0" stroke-width="1" stroke-dasharray="8 4" opacity=".5"/>
+<!-- Bay label -->
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#2a2010" x="193" y="688" text-anchor="middle">PARKING LEFT</text>
+
+<!-- ══ CAR 1 — LEFT OF GATE (orange/tan) parked horizontally, nose pointing right (east) ══
+     Car: w=90 h=34, centred in bay. x=108 y=696
+-->
+<rect x="108" y="697" width="90" height="34" rx="5" fill="#C86830" stroke="#A04820" stroke-width="1.5" filter="url(#DS2)"/>
+<!-- Roof -->
+<rect x="124" y="701" width="56" height="22" rx="3" fill="#A85020" opacity=".65"/>
+<!-- Front windscreen (east/right) -->
+<rect x="184" y="700" width="11" height="28" rx="2" fill="#E8C8A0" opacity=".8"/>
+<!-- Rear windscreen (west/left) -->
+<rect x="111" y="700" width="11" height="28" rx="2" fill="#D8B890" opacity=".7"/>
+<!-- Wheels top -->
+<rect x="120" y="693" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<rect x="164" y="693" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<!-- Wheels bottom -->
+<rect x="120" y="729" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<rect x="164" y="729" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<!-- Headlights (east) -->
+<rect x="196" y="700" width="4" height="8" rx="1" fill="#FFFFF0" opacity=".9"/>
+<rect x="196" y="720" width="4" height="8" rx="1" fill="#FFFFF0" opacity=".9"/>
+<!-- Tail lights (west) -->
+<rect x="108" y="700" width="4" height="8" rx="1" fill="#EE2020" opacity=".85"/>
+<rect x="108" y="720" width="4" height="8" rx="1" fill="#EE2020" opacity=".85"/>
+<!-- Door line -->
+<line x1="152" y1="697" x2="152" y2="731" stroke="#804018" stroke-width=".8" opacity=".6"/>
+<!-- CAR 1 label -->
+<text font-family="'DM Mono',monospace" font-size="7" font-weight="500" fill="#FFF0E0" x="153" y="718" text-anchor="middle">CAR 1</text>
+
+<!-- Second empty slot in left bay -->
+<rect x="108" y="736" width="170" height="26" rx="3" fill="none" stroke="#A09880" stroke-width="1" stroke-dasharray="5 3" opacity=".6"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#888070" x="193" y="752" text-anchor="middle">empty slot</text>
+
+<!-- RIGHT PARKING BAY (right of gate) -->
+<rect x="536" y="692" width="186" height="76" fill="#B8B0A0" stroke="#888070" stroke-width="1.5" rx="2"/>
+<line x1="536" y1="692" x2="536" y2="768" stroke="#F0E8D0" stroke-width="1.5" opacity=".7"/>
+<line x1="722" y1="692" x2="722" y2="768" stroke="#F0E8D0" stroke-width="1.5" opacity=".7"/>
+<line x1="536" y1="730" x2="722" y2="730" stroke="#F0E8D0" stroke-width="1" stroke-dasharray="8 4" opacity=".5"/>
+<!-- Bay label -->
+<text font-family="'DM Mono',monospace" font-size="7.5" font-weight="500" fill="#2a2010" x="629" y="688" text-anchor="middle">PARKING RIGHT</text>
+
+<!-- ══ CAR 2 — RIGHT OF GATE (blue) parked horizontally, nose pointing left (west) ══
+     Car: w=90 h=34, x=544 y=696
+-->
+<rect x="544" y="697" width="90" height="34" rx="5" fill="#3858A8" stroke="#2848A0" stroke-width="1.5" filter="url(#DS2)"/>
+<!-- Roof -->
+<rect x="560" y="701" width="56" height="22" rx="3" fill="#2848A0" opacity=".65"/>
+<!-- Front windscreen (west/left — nose pointing left) -->
+<rect x="547" y="700" width="11" height="28" rx="2" fill="#B8C8E8" opacity=".8"/>
+<!-- Rear windscreen (east/right) -->
+<rect x="626" y="700" width="11" height="28" rx="2" fill="#A8B8D8" opacity=".7"/>
+<!-- Wheels top -->
+<rect x="556" y="693" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<rect x="600" y="693" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<!-- Wheels bottom -->
+<rect x="556" y="729" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<rect x="600" y="729" width="14" height="6" rx="2" fill="#1a1a1a"/>
+<!-- Headlights (west — nose left) -->
+<rect x="540" y="700" width="4" height="8" rx="1" fill="#FFFFF0" opacity=".9"/>
+<rect x="540" y="720" width="4" height="8" rx="1" fill="#FFFFF0" opacity=".9"/>
+<!-- Tail lights (east) -->
+<rect x="630" y="700" width="4" height="8" rx="1" fill="#EE2020" opacity=".85"/>
+<rect x="630" y="720" width="4" height="8" rx="1" fill="#EE2020" opacity=".85"/>
+<!-- Door line -->
+<line x1="590" y1="697" x2="590" y2="731" stroke="#182888" stroke-width=".8" opacity=".6"/>
+<!-- CAR 2 label -->
+<text font-family="'DM Mono',monospace" font-size="7" font-weight="500" fill="#E8F0FF" x="589" y="718" text-anchor="middle">CAR 2</text>
+
+<!-- Second empty slot in right bay -->
+<rect x="544" y="736" width="170" height="26" rx="3" fill="none" stroke="#A09880" stroke-width="1" stroke-dasharray="5 3" opacity=".6"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#888070" x="629" y="752" text-anchor="middle">empty slot</text>
+
+<!-- Arrows: cars drive through gate then turn into their bays -->
+<path d="M411 770 Q320 760 210 730" fill="none" stroke="#F0D060" stroke-width="2" stroke-dasharray="7 4" opacity=".85"/>
+<polygon points="207,726 202,734 213,734" fill="#F0D060" opacity=".85"/>
+<path d="M411 770 Q500 760 612 730" fill="none" stroke="#F0D060" stroke-width="2" stroke-dasharray="7 4" opacity=".85"/>
+<polygon points="615,726 610,734 621,734" fill="#F0D060" opacity=".85"/>
+
+<!-- ════════════════════════════════════
+     MAIN GATE (south boundary, bottom)
+     Large prominent gate with posts and road
+════════════════════════════════════ -->
+
+<!-- Gate road surface -->
+<rect x="310" y="756" width="202" height="44" fill="#888078"/>
+<!-- Gate pillars (massive) -->
+<rect x="296" y="750" width="18" height="50" rx="3" fill="#3A2C14" stroke="#2a1c0e" stroke-width="2" filter="url(#DS2)"/>
+<rect x="508" y="750" width="18" height="50" rx="3" fill="#3A2C14" stroke="#2a1c0e" stroke-width="2" filter="url(#DS2)"/>
+<!-- Pillar caps -->
+<rect x="293" y="747" width="24" height="6" rx="2" fill="#5A4A28" stroke="#3A2C14" stroke-width="1.5"/>
+<rect x="505" y="747" width="24" height="6" rx="2" fill="#5A4A28" stroke="#3A2C14" stroke-width="1.5"/>
+<!-- Gate panels (open position — swung open) -->
+<rect x="258" y="752" width="38" height="10" rx="2" fill="#8A7A48" stroke="#5A4A28" stroke-width="1.5" transform="rotate(-70,296,757)"/>
+<rect x="526" y="752" width="38" height="10" rx="2" fill="#8A7A48" stroke="#5A4A28" stroke-width="1.5" transform="rotate(70,526,757)"/>
+<!-- Gate bars decorative on panels -->
+<line x1="262" y1="762" x2="270" y2="753" stroke="#6A5A38" stroke-width=".8"/>
+<line x1="267" y1="762" x2="275" y2="753" stroke="#6A5A38" stroke-width=".8"/>
+<line x1="530" y1="762" x2="538" y2="753" stroke="#6A5A38" stroke-width=".8"/>
+<line x1="535" y1="762" x2="543" y2="753" stroke="#6A5A38" stroke-width=".8"/>
+<!-- Gate sign board -->
+<rect x="352" y="745" width="118" height="18" rx="3" fill="#2A1C0E" stroke="#6A5A30" stroke-width="1.5"/>
+<text font-family="'DM Mono',monospace" font-size="8.5" font-weight="500" fill="#F0D880" x="411" y="757.5" text-anchor="middle" dominant-baseline="middle">MAIN GATE  ·  ENTRY</text>
+<!-- Arrow showing car path through gate -->
+<line x1="411" y1="795" x2="411" y2="770" stroke="#F0E060" stroke-width="2" stroke-dasharray="5 3"/>
+<polygon points="406,770 411,760 416,770" fill="#F0E060"/>
+<!-- "CARS ENTER" label below gate -->
+<text font-family="'DM Mono',monospace" font-size="8" font-weight="500" fill="#E0D050" x="411" y="810" text-anchor="middle">↑ CARS ENTER HERE ↑</text>
+<!-- Pedestrian path markings -->
+<line x1="340" y1="736" x2="340" y2="795" stroke="#F0F0E0" stroke-width="1" stroke-dasharray="4 3" opacity=".5"/>
+<line x1="480" y1="736" x2="480" y2="795" stroke="#F0F0E0" stroke-width="1" stroke-dasharray="4 3" opacity=".5"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#D0D0C0" x="341" y="800" text-anchor="middle" opacity=".7">walk</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#D0D0C0" x="481" y="800" text-anchor="middle" opacity=".7">walk</text>
+
+<!-- Cars park left and right of gate — arrows shown above -->
+
+<!-- ════════════════════════════════════
+     COMPASS (top right corner)
+════════════════════════════════════ -->
+<g transform="translate(756,34)">
+  <circle cx="18" cy="18" r="16" fill="rgba(255,255,255,.2)" stroke="#2a1c0e" stroke-width="1.2"/>
+  <polygon points="18,4 22,18 18,14 14,18" fill="#1a1610"/>
+  <polygon points="18,32 22,18 18,22 14,18" fill="#8a7a58"/>
+  <text font-family="'DM Mono',monospace" font-size="9" font-weight="700" fill="#1a1610" x="18" y="1" text-anchor="middle" dominant-baseline="hanging">N</text>
+  <text font-family="'DM Mono',monospace" font-size="8" fill="#6a5a40" x="18" y="36" text-anchor="middle">S</text>
+  <text font-family="'DM Mono',monospace" font-size="8" fill="#6a5a40" x="33" y="21" text-anchor="middle">E</text>
+  <text font-family="'DM Mono',monospace" font-size="8" fill="#6a5a40" x="2"  y="21" text-anchor="middle">W</text>
+</g>
+
+<!-- ════════════════════════════════════
+     DIMENSION LINES
+════════════════════════════════════ -->
+<line x1="28" y1="822" x2="790" y2="822" stroke="#2a2010" stroke-width="1.2" marker-start="url(#DA)" marker-end="url(#DA)"/>
+<text font-family="'DM Mono',monospace" font-size="10" font-weight="500" fill="#2a2010" x="411" y="836" text-anchor="middle">20.00 m  (Total Parcel Width)</text>
+<!-- House width -->
+<line x1="66"  y1="814" x2="650" y2="814" stroke="#777" stroke-width=".8"/>
+<text font-family="'DM Mono',monospace" font-size="7" fill="#888" x="411" y="812" text-anchor="middle">← 15.33 m (house) →</text>
+<!-- Side strips -->
+<line x1="28" y1="814" x2="66"  y2="814" stroke="#C07030" stroke-width="1.5"/>
+<line x1="756" y1="814" x2="790" y2="814" stroke="#C07030" stroke-width="1.5"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#C07030" x="47" y="812" text-anchor="middle">1m</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#C07030" x="773" y="812" text-anchor="middle">1m</text>
+
+<!-- Total depth right -->
+<line x1="800" y1="28" x2="800" y2="800" stroke="#2a2010" stroke-width="1.2" marker-start="url(#DA)" marker-end="url(#DA)"/>
+<text font-family="'DM Mono',monospace" font-size="10" font-weight="500" fill="#2a2010" x="814" y="414" text-anchor="middle" transform="rotate(-90,814,414)">15.00 m (Total Parcel Depth)</text>
+
+<!-- Zone depth right ticks -->
+<line x1="793" y1="146" x2="797" y2="146" stroke="#999" stroke-width=".8"/>
+<line x1="793" y1="174" x2="797" y2="174" stroke="#999" stroke-width=".8"/>
+<line x1="793" y1="618" x2="797" y2="618" stroke="#999" stroke-width=".8"/>
+<line x1="793" y1="686" x2="797" y2="686" stroke="#999" stroke-width=".8"/>
+<line x1="793" y1="736" x2="797" y2="736" stroke="#999" stroke-width=".8"/>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#777" x="792" y="95" text-anchor="end" transform="rotate(-90,792,95)">Annex+Cisterns</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#777" x="792" y="400" text-anchor="end" transform="rotate(-90,792,400)">House 11.7m</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#777" x="792" y="655" text-anchor="end" transform="rotate(-90,792,655)">Balcony</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#777" x="792" y="712" text-anchor="end" transform="rotate(-90,792,712)">Path</text>
+<text font-family="'DM Mono',monospace" font-size="6.5" fill="#777" x="792" y="763" text-anchor="end" transform="rotate(-90,792,763)">Road+Gate</text>
+</svg>
+</div>
+
+<!-- RIGHT PANEL -->
+<div class="rp">
+  <div class="sc">
+    <div class="st" style="background:#1A5A90;color:#B8E0FF">Water Cistern · ~6 m²</div>
+    <ul>
+      <li>Underground tank (NE corner, top)</li>
+      <li>Stores fresh water supply</li>
+      <li>Circular top-view shown</li>
+      <li>Connected via pipe to house</li>
+      <li>~2.5 m × 2.5 m footprint</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#5A3A08;color:#FFE090">Septic Tank · ~6 m²</div>
+    <ul>
+      <li>Stores waste / toilet sheets</li>
+      <li>Handles pollen/sewage</li>
+      <li>Adjacent to water cistern</li>
+      <li>~2.5 m × 2.5 m footprint</li>
+      <li>Pipe connection between units</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#285010;color:#D0EAB0">Annex A &amp; B (North) · 26 m²</div>
+    <ul>
+      <li>Moved to NORTH top of parcel</li>
+      <li>Each ~13 m² · bed + wardrobe</li>
+      <li>Doors face south (toward house)</li>
+      <li>Windows on south wall</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#4A2070;color:#E8C0E8">Annex Toilet+Bath (North)</div>
+    <ul>
+      <li>Toilet/WC ~4 m² + Bath ~5 m²</li>
+      <li>Attached to annex block (north)</li>
+      <li>Doors face south toward path</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#C07020;color:#FFF0D0">Outside Service Block · ~25 m²</div>
+    <ul>
+      <li>Right side of house x=669–779 (2.89m wide × 8.63m tall = 24.9m²)</li>
+      <li>Outside Kitchen ~8.7 m² — burners, sink, counter, table</li>
+      <li>Outside K.Store ~5.5 m² — shelves, storage boxes</li>
+      <li>Housekeeper Bedroom ~9.8 m² — bed, wardrobe, desk</li>
+      <li>Access: corridor outside exit door (right wall of house)</li>
+      <li>Right 1m path strip = walkway to outside block</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#3A3020;color:#C8C0B0">Parking · Left &amp; Right of Gate</div>
+    <ul>
+      <li>Car 1 (orange) — LEFT of gate</li>
+      <li>Car 2 (blue) — RIGHT of gate</li>
+      <li>Bays in paved front approach zone</li>
+      <li>Each bay ~2 slots · nose toward gate</li>
+      <li>Side 1m strips = path to annex (N)</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#2A1C0E;color:#F0D880">Main Gate · South Boundary</div>
+    <ul>
+      <li>Large double-pillar gate</li>
+      <li>Centre of south boundary</li>
+      <li>Gates swing open (shown)</li>
+      <li>Entry road with centre line</li>
+      <li>Yellow arrows → side parking</li>
+      <li>Pedestrian walk lanes marked</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#1a1610;color:#F0D888">Balcony · 14 m²</div>
+    <ul>
+      <li>South face of house</li>
+      <li>Decorative railing + plant pots</li>
+      <li>Outdoor table + chairs</li>
+      <li>Steps to paved approach</li>
+    </ul>
+  </div>
+  <div class="sc">
+    <div class="st" style="background:#F5E878;color:#3a2000">Main House · 185 m²</div>
+    <ul>
+      <li>BR1 Owner · BR2 Child1 · BR3 Child2</li>
+      <li>BR4 Guest + En-suite</li>
+      <li>Salon · Dining · Kitchen</li>
+      <li>Study · WC1/WC2 · Corridor</li>
+    </ul>
+  </div>
+  <div class="nb">
+    <div class="nt">Layout Summary</div>
+    <p>Total parcel 300 m². Annex block + cisterns at NORTH (top). House centre. 1m parking strip each side of house. Balcony south. Main gate south boundary centre. Cars enter gate → follow arrows → park in side strips. Paved approach connects gate to main front door.</p>
+  </div>
+</div>
+</div><!-- end body -->
+
+<!-- FOOTER -->
+<div class="ftr">
+  <div class="fb"><div class="fl">Total Parcel</div><div class="fv">300 m²</div><div class="fs">20.00 × 15.00 m</div></div>
+  <div class="fb"><div class="fl">Main House</div><div class="fv">185 m²</div><div class="fs">16.70 × 11.70 m internal</div></div>
+  <div class="fb"><div class="fl">Annex + Cisterns</div><div class="fv">47 m²</div><div class="fs">North block · 2 rooms · 2 tanks</div></div>
+  <div class="fb"><div class="fl">Scale</div>
+    <div class="sw">
+      <div class="ss"><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="sn"><span>0</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5m</span></div>
+      <div style="font-size:6px;font-family:'DM Mono',monospace;color:#4a3a20;margin-top:2px">Scale 1:100</div>
+    </div>
+  </div>
+  <div class="fb" style="text-align:center"><div class="fl">North</div>
+    <svg width="26" height="40" viewBox="0 0 26 40">
+      <polygon points="13,2 18,18 13,14 8,18" fill="#1a1610"/>
+      <polygon points="13,38 18,18 13,22 8,18" fill="#8a7a58"/>
+      <text font-family="'DM Mono',monospace" font-size="8" fill="#1a1610" x="13" y="36" text-anchor="middle">N</text>
+    </svg>
+  </div>
+</div>
+</div>
+</body>
+</html>
